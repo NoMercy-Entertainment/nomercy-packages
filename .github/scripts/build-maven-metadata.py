@@ -14,9 +14,11 @@ import xml.etree.ElementTree as ET
 
 
 REPOS = {
-    "nomercy-player-core-kmp": "nomercy-player-core-",
-    "nomercy-video-player-kmp": "nomercy-video-player-",
-    "nomercy-music-player-kmp": "nomercy-music-player-",
+    "nomercy-player-core-kmp": ["nomercy-player-core-"],
+    "nomercy-video-player-kmp": ["nomercy-video-player-"],
+    "nomercy-music-player-kmp": ["nomercy-music-player-"],
+    # The folded monorepo: one release holds the assets of all artifacts.
+    "nomercy-player-kmp": ["nomercy-player-core-", "nomercy-video-player-", "nomercy-music-player-"],
 }
 
 
@@ -48,7 +50,7 @@ def version_key(version):
 def inventory(fixture_dir):
     artifacts = {}
     state = []
-    for repo, prefix in REPOS.items():
+    for repo, prefixes in REPOS.items():
         for release in releases(repo, fixture_dir):
             if release.get("draft") or release.get("prerelease"):
                 continue
@@ -60,9 +62,11 @@ def inventory(fixture_dir):
             matching = []
             for asset in release.get("assets", []):
                 name = asset["name"]
-                match = re.fullmatch(rf"({re.escape(prefix)}[a-z0-9-]+)-{re.escape(version)}(?:[.-].+)", name)
-                if match:
-                    matching.append((match.group(1), asset))
+                for prefix in prefixes:
+                    match = re.fullmatch(rf"({re.escape(prefix)}[a-z0-9-]+)-{re.escape(version)}(?:[.-].+)", name)
+                    if match:
+                        matching.append((match.group(1), asset))
+                        break
             if not matching:
                 continue  # Older releases may only contain an XCFramework.
             by_artifact = {}
