@@ -295,11 +295,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
+      # Through the GitHub API, so GitHub signs the commit (the runner holds no key).
       - name: Commit version tracker
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRACKED: ${{ needs.build.outputs.tracked }}
+          RELEASES: ${{ needs.build.outputs.releases }}
         run: |
-          echo "${{ needs.build.outputs.tracked }}" > deployed_versions.txt
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add deployed_versions.txt
-          git commit -m "Sync with releases: ${{ needs.build.outputs.releases }}" || echo "No changes to commit"
-          git push
+          echo "$TRACKED" > deployed_versions.txt
+          bash .github/scripts/signed-commit.sh "$GITHUB_REPOSITORY" master \
+            "Sync with releases: $RELEASES" deployed_versions.txt
