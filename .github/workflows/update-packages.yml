@@ -240,11 +240,11 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT }}
+          TAG: ${{ steps.apk.outputs.tag }}
         run: |
           set -uo pipefail
           mkdir -p website/android
 
-          TAG="${{ steps.apk.outputs.tag }}"
 
           if [ -z "${TAG:-}" ]; then
             echo "::warning::No release found in nomercy-app-kmp — skipping the APK."

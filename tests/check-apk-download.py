@@ -20,9 +20,9 @@ def apk_step():
 
 def check_download_failure():
     mock_gh = """
+TAG=v1.2.3
 gh() {
   case "$*" in
-    'release list '*) printf '%s\\n' 'v1.2.3' ;;
     'release download '*) echo 'simulated download failure' >&2; return 1 ;;
     'release view '*) printf '%s\\n' 'nomercy-v1.2.3.apk' ;;
     *) echo "unexpected gh call: $*" >&2; return 2 ;;
