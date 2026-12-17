@@ -66,6 +66,20 @@ jobs:
           echo "latest=${LATEST}" >> $GITHUB_OUTPUT
           echo "Latest version: ${LATEST}"
 
+      # The newest app release is not always the app: nomercy-app-kmp also holds
+      # draft test-result releases (tv-ass-results-*) with no APK, and `--limit 1`
+      # picked one, which failed the APK step and blocked every package after it.
+      # Only a published (non-draft, non-pre-release) v* tag is an app release.
+      # One lookup, used by the check and the APK step.
+      - name: Pick the Android app release
+        id: apk
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+        run: |
+          APK_TAG=$(gh release list -R NoMercy-Entertainment/nomercy-app-kmp --exclude-drafts --exclude-pre-releases --limit 20 --json tagName --jq '[.[]|select(.tagName|startswith("v"))][0].tagName' 2>/dev/null || true)
+          echo "tag=${APK_TAG}" >> "$GITHUB_OUTPUT"
+          echo "Android release: ${APK_TAG:-none}"
+
       - name: Check if sync needed
         id: check
         env:
@@ -77,9 +91,8 @@ jobs:
           # only tracked media-server versions, so the scheduled run that exists
           # to pick up a new APK would decide nothing had changed and skip the
           # very step it was scheduled for.
-          APK_TAG=$(gh release list -R NoMercy-Entertainment/nomercy-app-kmp             --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)
+          APK_TAG="${{ steps.apk.outputs.tag }}"
           RELEASES="${RELEASES} apk:${APK_TAG:-none}"
-          echo "Android release: ${APK_TAG:-none}"
           # Asset IDs change when any library adds Maven files to an existing
           # release, so a late upload also rebuilds Pages metadata.
           MAVEN_STATE=$(python3 .github/scripts/build-maven-metadata.py --state-only)
@@ -231,7 +244,7 @@ jobs:
           set -uo pipefail
           mkdir -p website/android
 
-          TAG=$(gh release list -R NoMercy-Entertainment/nomercy-app-kmp             --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)
+          TAG="${{ steps.apk.outputs.tag }}"
 
           if [ -z "${TAG:-}" ]; then
             echo "::warning::No release found in nomercy-app-kmp — skipping the APK."
