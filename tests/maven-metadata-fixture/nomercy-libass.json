@@ -1,0 +1,30 @@
+[
+  {
+    "tag_name": "v0.17.5-10", "draft": false, "prerelease": false, "published_at": "2026-12-02T10:00:00Z",
+    "assets": [
+      {"id": 101, "name": "engine-api-0.17.5-10.pom", "updated_at": "2026-12-02T10:00:00Z"},
+      {"id": 102, "name": "engine-api-0.17.5-10.pom.asc", "updated_at": "2026-12-02T10:00:00Z"},
+      {"id": 103, "name": "engine-api-0.17.5-10.pom.sha1", "updated_at": "2026-12-02T10:00:00Z"},
+      {"id": 104, "name": "engine-api-0.17.5-10.module", "updated_at": "2026-12-02T10:00:00Z"},
+      {"id": 105, "name": "engine-api-0.17.5-10.module.asc", "updated_at": "2026-12-02T10:00:00Z"},
+      {"id": 106, "name": "engine-api-0.17.5-10.module.sha1", "updated_at": "2026-12-02T10:00:00Z"}
+    ]
+  },
+  {
+    "tag_name": "v0.17.5-3", "draft": false, "prerelease": false, "published_at": "2026-12-01T10:00:00Z",
+    "assets": [
+      {"id": 201, "name": "engine-api-0.17.5-3.pom", "updated_at": "2026-12-01T10:00:00Z"},
+      {"id": 202, "name": "engine-api-0.17.5-3.module", "updated_at": "2026-12-01T10:00:00Z"},
+      {"id": 203, "name": "engine-kmp-iosarm64-0.17.5-3.pom", "updated_at": "2026-12-01T10:00:00Z"},
+      {"id": 204, "name": "engine-kmp-iosarm64-0.17.5-3.module", "updated_at": "2026-12-01T10:00:00Z"},
+      {"id": 205, "name": "engine-kmp-iosarm64-0.17.5-3-cinterop-libass.klib", "updated_at": "2026-12-01T10:00:00Z"},
+      {"id": 206, "name": "libass-0.17.5-3-linux-x64.tar.gz", "updated_at": "2026-12-01T10:00:00Z"}
+    ]
+  },
+  {
+    "tag_name": "v0.17.5-2", "draft": false, "prerelease": false, "published_at": "2026-11-01T10:00:00Z",
+    "assets": [
+      {"id": 301, "name": "libass-0.17.5-2-linux-x64.tar.gz", "updated_at": "2026-11-01T10:00:00Z"}
+    ]
+  }
+]

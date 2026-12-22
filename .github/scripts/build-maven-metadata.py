@@ -19,6 +19,7 @@ REPOS = {
     "nomercy-music-player-kmp": ["nomercy-music-player-"],
     # The folded monorepo: one release holds the assets of all artifacts.
     "nomercy-player-kmp": ["nomercy-player-core-", "nomercy-video-player-", "nomercy-music-player-"],
+    "nomercy-libass": ["engine-"],
 }
 
 
@@ -44,7 +45,12 @@ def version_key(version):
     match = re.fullmatch(r"(\d+(?:\.\d+)*)(?:-(.+))?", version)
     if not match:
         raise ValueError(f"unsupported release version: {version}")
-    return (tuple(int(part) for part in match.group(1).split(".")), match.group(2) is None, match.group(2) or "")
+    numbers = tuple(int(part) for part in match.group(1).split("."))
+    suffix = match.group(2) or ""
+    if suffix.isdecimal():
+        # A numeric suffix is a later build of the same version, as in Maven.
+        return (numbers, 2, int(suffix), "")
+    return (numbers, 0 if suffix else 1, 0, suffix)
 
 
 def inventory(fixture_dir):
